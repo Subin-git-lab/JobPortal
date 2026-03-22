@@ -1,0 +1,67 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<style>
+    body {
+    background-color: #080820;
+    color: white;
+}
+
+.navbar {
+    background-color: #e85d5d !important;
+}
+
+.navbar-brand {
+    color: white !important;
+    font-weight: bold;
+}
+
+.main-container {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background-color: #12123a;
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(232, 93, 93, 0.3);
+    border: 1px solid #e85d5d;
+}
+</style>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url 'home' %}"><b>JOBPORTAL</b></a>
+
+    <div class="d-flex ms-auto">
+        <a class="nav-link text-white" href="{% url 'home' %}">Home</a>
+
+        {% if user.is_authenticated %}
+            {% if user.is_superuser %}
+                <a class="nav-link text-white" href="{% url 'addjob' %}">Add Job</a>
+            {% endif %}
+            <a class="nav-link text-white" href="{% url 'list' %}">View Jobs</a>
+            <a class="nav-link text-white" href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a class="nav-link text-white" href="{% url 'register' %}">Register</a>
+            <a class="nav-link text-white" href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </div>
+  </div>
+</nav>
+
+<div class="main-container mt-4">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>

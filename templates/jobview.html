@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container w-100">
+    <h2 class="text-center mt-5">Job List</h2>
+
+    {% for job in d %}
+    <div class="card m-4 mx-auto" style="max-width: 540px;">
+        <div class="card-body">
+            <h5>{{ job.companyname }}</h5>
+            <p>{{ job.jobrole }}</p>
+            <p>{{ job.salary }}</p>
+            <p>{{ job.posteddate }}</p>  {# ✅ fixed field name #}
+            <p>{{ job.isActive }}</p>
+
+            <div class="d-flex justify-content-evenly">
+                <a href="{% url 'jobview' job.id %}" class="btn btn-info">View</a>
+                {% if user.is_superuser %}
+                <a href="{% url 'edit' job.id %}" class="btn btn-warning">Edit</a>
+                <a href="{% url 'delete' job.id %}" class="btn btn-danger">Delete</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-center mt-4">No jobs available</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
